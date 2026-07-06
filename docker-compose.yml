@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: recruitflow-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: recruitflow_dev
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - recruitflow_postgres_data:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4:8
+    container_name: recruitflow-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+
+volumes:
+  recruitflow_postgres_data:
